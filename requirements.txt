@@ -1,0 +1,11 @@
+# RAG and integrated inference dependencies.
+# Install a CUDA-compatible PyTorch build separately for GPU inference/training.
+numpy>=1.26.0
+pypdf>=5.0.0
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+transformers>=4.40.0
+peft>=0.13.0
+accelerate>=0.30.0
+bitsandbytes>=0.43.0
+pyyaml>=6.0.0

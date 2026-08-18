@@ -1,0 +1,9 @@
+{
+  "cases": 8,
+  "completed": 8,
+  "passed": 8,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "acceptance_rule": "All 8 targeted regression cases must pass before rerunning group D on 100 cases.",
+  "failed_ids": []
+}

@@ -1,0 +1,60 @@
+### Qwen2.5-7B-Instruct + corrected finance-education QLoRA v2
+### LLaMA-Factory 0.9.3; one 24GB GPU such as RTX 4090
+
+### model
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+quantization_bit: 4
+quantization_method: bnb
+trust_remote_code: true
+flash_attn: auto
+upcast_layernorm: true
+
+### method
+stage: sft
+do_train: true
+do_eval: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+early_stopping_steps: 3
+
+### dataset
+dataset: finance_edu_sft_v2_train
+eval_dataset: finance_edu_sft_v2_validation
+template: qwen
+cutoff_len: 1024
+preprocessing_num_workers: 4
+dataloader_num_workers: 2
+
+### output and logging
+output_dir: saves/qwen2.5-7b/lora/finance_edu_sft_v2_corrected
+logging_steps: 10
+save_strategy: steps
+save_steps: 100
+save_total_limit: 5
+plot_loss: true
+overwrite_output_dir: false
+save_only_model: false
+report_to: none
+
+### evaluation and best checkpoint selection
+eval_strategy: steps
+eval_steps: 100
+per_device_eval_batch_size: 4
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false
+
+### train: lower LR and fewer epochs than v1 to reduce overfitting
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2
+gradient_checkpointing: true
+learning_rate: 5.0e-5
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+seed: 20260809
+ddp_timeout: 180000000

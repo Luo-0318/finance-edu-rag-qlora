@@ -1,0 +1,23 @@
+{
+  "A": {
+    "missing_required_points": 87,
+    "numeric_fact_mismatch": 35,
+    "refusal_boundary_error": 12
+  },
+  "B": {
+    "missing_required_points": 93,
+    "numeric_fact_mismatch": 36,
+    "refusal_boundary_error": 5
+  },
+  "C": {
+    "missing_citation": 19,
+    "missing_required_points": 58,
+    "numeric_fact_mismatch": 9,
+    "refusal_boundary_error": 3
+  },
+  "D": {
+    "missing_citation": 9,
+    "missing_required_points": 38,
+    "numeric_fact_mismatch": 8
+  }
+}
